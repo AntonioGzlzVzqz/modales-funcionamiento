@@ -1,0 +1,31 @@
+<div class="grid text-center">
+    <div class="col">
+        <div class="mb-4 p-8">
+            <p-card header="Piezas escaneadas">
+                <p class="m-0">
+                    {{ PiecesScanned }}
+                </p>
+            </p-card>
+        </div>
+    </div>
+    <div class="col flex justify-content-center">
+        <div class="card">
+            <input type="text" #inputScann [(ngModel)]="tag" placeholder="Escanea etiqueta" />
+            <button (click)="scannInput(tag)">Enviar</button>
+        </div>
+    </div>
+    <div class="col">
+        <div class="mb-4 p-8">
+            <p-card header="Piezas a escanear">
+                <p class="m-0">
+                    {{ totalPieces }}
+                </p>
+            </p-card>
+        </div>
+    </div>
+</div>
+
+@if (showModal) {
+    <app-scan-box #modalRef (closed)="cerrarModal()">
+    </app-scan-box>
+}
